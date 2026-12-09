@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200724-1E85-SzymikVikFinitePowerQuandle",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist finite groups $G$ and $H$ with no group isomorphism between them and a bijection $f\\colon G\\to H$ satisfying the following identities for all $x,y\\in G$ and all $n\\in\\mathbb{Z}$?\n\n$$\n\\begin{aligned}\nf(1_G) &= 1_H,\\\\\nf(xyx^{-1}) &= f(x)f(y)f(x)^{-1},\\\\\nf(x^n) &= f(x)^n.\n\\end{aligned}\n$$\n\nSuch a bijection is an isomorphism of the underlying power quandles.",
+          "title": "Szymik–Vik Question 3.4 on Finite Groups with Isomorphic Power Quandles",
+          "value": "The question asks whether the identity, conjugation and integer powers determine a finite group up to isomorphism."
+        },
+        "zh": {
+          "statement": "是否存在两个彼此不同构的有限群 $G$ 和 $H$，以及一个双射 $f\\colon G\\to H$，使得对任意 $x,y\\in G$ 和任意 $n\\in\\mathbb{Z}$ 均有下列等式？\n\n$$\n\\begin{aligned}\nf(1_G) &= 1_H,\\\\\nf(xyx^{-1}) &= f(x)f(y)f(x)^{-1},\\\\\nf(x^n) &= f(x)^n.\n\\end{aligned}\n$$\n\n这样的双射给出两群底层幂辫（power quandle）的同构。",
+          "title": "幂辫同构的非同构有限群（Szymik–Vik 第 3.4 题）",
+          "value": "这个问题考察单位元、共轭与整数次幂能否把有限群确定到群同构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Markus Szymik",
+          "Torstein Vik"
+        ],
+        "locator": "arXiv:2111.08998v2, Section 3, Question 3.4, printed and PDF p. 8. Section 1, Definition 1.1, pp. 3–4, and Example 1.2, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Szymik and Vik show in Theorems 3.1 and 3.2 that finite groups with isomorphic underlying power quandles have isomorphic central quotients and isomorphic centers. Their Example 3.3 exhibits infinite groups with isomorphic power quandles.",
+        "revision": "1542ba909cbb3d7e88510f901fb2da3f06521464",
+        "sha256": "c4e1bf11c3662548f702c342dc37ad8aca3dfac47f89d7cf0720a80b3a184a5d"
+      },
+      "state": "preparing",
+      "target_digest": "ec787dffe0efc05a512e1a0a1cfa9ce1ff942fd79fd0c3854fbbc73e411eb7fa"
+    }
+  }
 }
