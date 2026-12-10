@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist finite groups $G$ and $H$",
+      "id": "finite-groups",
+      "lean_fragment": "∃ (G H : Type) (_ : Group G) (_ : Group H) (_ : Finite G) (_ : Finite H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with no group isomorphism between them",
+      "id": "group-nonisomorphism",
+      "lean_fragment": "¬ Nonempty (G ≃* H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and a bijection $f\\colon G\\to H$ satisfying the following identities",
+      "id": "common-bijection",
+      "lean_fragment": "∃ f : G ≃ H, f 1 = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(1_G) &= 1_H,\\\\",
+      "id": "unit",
+      "lean_fragment": "f 1 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(xyx^{-1}) &= f(x)f(y)f(x)^{-1},\\\\",
+      "id": "left-conjugation",
+      "lean_fragment": "(∀ x y : G, f (x * y * x⁻¹) = f x * f y * (f x)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(x^n) &= f(x)^n.",
+      "id": "integer-powers",
+      "lean_fragment": "(∀ (x : G) (n : ℤ), f (x ^ n) = f x ^ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1542ba909cbb3d7e88510f901fb2da3f06521464",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition translates the question into an existential Lean statement about two finite groups and a single bijection that preserves the unit, left conjugation, and all integer powers.",
+      "credit": "Markus Szymik and Torstein Vik ask Question 3.4 in Groups, conjugation and powers, arXiv:2111.08998v2, page 8. The pinned TrureTuring declaration gives two affirmative witnesses of order 6561 and credits the quotient construction to the p = 3 case of Jezernik and Moravec, Theorem 2.13.",
+      "motivation": "Theorems 3.1 and 3.2 recover the central quotient and center of a finite group from its underlying power quandle. Question 3.4 asks whether those operations determine the whole finite group up to group isomorphism.",
+      "statement": "Do there exist finite groups $G$ and $H$ with no group isomorphism between them and a bijection $f\\colon G\\to H$ satisfying the following identities for all $x,y\\in G$ and all $n\\in\\mathbb{Z}$?\n\n$$\n\\begin{aligned}\nf(1_G) &= 1_H,\\\\\nf(xyx^{-1}) &= f(x)f(y)f(x)^{-1},\\\\\nf(x^n) &= f(x)^n.\n\\end{aligned}\n$$\n\nSuch a bijection is an isomorphism of the underlying power quandles.",
+      "title": "Szymik–Vik Question 3.4 on Finite Groups with Isomorphic Power Quandles"
+    },
+    "zh": {
+      "contribution": "冻结目标用 Lean 表述存在性问题，要求给出两个非同构的有限群及同一个双射，并验证该双射保持单位元、左共轭和所有整数次幂。",
+      "credit": "Markus Szymik 和 Torstein Vik 在 arXiv:2111.08998v2 第 8 页提出第 3.4 题。固定 TrureTuring 声明使用两个 6561 阶群给出肯定答案，并注明商群构造取自 Jezernik 和 Moravec 定理 2.13 的 p = 3 情形。",
+      "motivation": "定理 3.1 和 3.2 表明，有限群的底层幂辫可以确定其中心商群和中心。第 3.4 题追问这些运算能否进一步将整个有限群确定到群同构。",
+      "statement": "是否存在两个彼此不同构的有限群 $G$ 和 $H$，以及一个双射 $f\\colon G\\to H$，使得对任意 $x,y\\in G$ 和任意 $n\\in\\mathbb{Z}$ 均有下列等式？\n\n$$\n\\begin{aligned}\nf(1_G) &= 1_H,\\\\\nf(xyx^{-1}) &= f(x)f(y)f(x)^{-1},\\\\\nf(x^n) &= f(x)^n.\n\\end{aligned}\n$$\n\n这样的双射给出两群底层幂辫（power quandle）的同构。",
+      "title": "幂辫同构的非同构有限群（Szymik–Vik 第 3.4 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200724-1E85-SzymikVikFinitePowerQuandle",
+  "review_scope": {
+    "boundary_cases": "Both carriers contain their group identities. Exponent zero recovers the unit law, exponent one gives the identity operation, and negative exponents include inversion at minus one. Conjugation includes both orders of a pair and substitutions by an identity.",
+    "correspondence": {
+      "conclusion": "There exists one underlying bijection between the two groups preserving their units, left conjugation on every ordered pair, and each integer power on every element.",
+      "correspondence": "The group and finiteness witnesses, the exclusion of a multiplicative equivalence, and the three laws for one Equiv are explicit in the frozen proposition. A bijection preserving the operations has an inverse preserving them by pulling back the arguments through the bijection.",
+      "definitions": "Definition 1.1 and Example 1.2 equip the underlying set of a group with its unit, the left conjugation operation, and the power operations indexed by every integer.",
+      "hypotheses": "The two objects are groups with finite carriers. Their group structures admit no multiplicative equivalence, expressed by the negation of Nonempty (G ≃* H).",
+      "reviewer": "site-review-4gp77suua1PCOQRpqqur740RKdrO6TfNjjoWrgv39xQ",
+      "scope": "The target registers the existential direction asked in Question 3.4 of the cited preprint. Theorems 3.1 and 3.2 and Example 3.3 give context. Question 5.6 concerns pq-generation and has its own statement on page 13.",
+      "source_statement": "Question 3.4 on printed and PDF page 8 of arXiv:2111.08998v2 asks whether there exist two non-isomorphic finite groups with isomorphic underlying power quandles."
+    },
+    "dependencies": "The source correspondence uses Definition 1.1 and Example 1.2 on pages 3–4 and Question 3.4 on page 8. The frozen Target imports Mathlib. The proposed proof imports the pinned TrureTuring declaration separately.",
+    "domains": "Lean uses arbitrary finite group carriers in Type, which suffices for the finite existence question since finite groups can be transported to small carriers. The map goes from G to H and the exponent type is ℤ.",
+    "nonvacuity": "The target asks for actual finite group witnesses and a single bijection. The pinned TrureTuring declaration supplies both group witnesses and every required law, with both carrier orders equal to 6561.",
+    "preparer": "site-publication-1542ba909cbb3d7e88510f901fb2da3f06521464",
+    "reviewer": "site-review-4gp77suua1PCOQRpqqur740RKdrO6TfNjjoWrgv39xQ",
+    "source_sha256": "c4e1bf11c3662548f702c342dc37ad8aca3dfac47f89d7cf0720a80b3a184a5d",
+    "target_digest": "ec787dffe0efc05a512e1a0a1cfa9ce1ff942fd79fd0c3854fbbc73e411eb7fa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Markus Szymik",
+      "Torstein Vik"
+    ],
+    "locator": "arXiv:2111.08998v2, Section 3, Question 3.4, printed and PDF p. 8. Section 1, Definition 1.1, pp. 3–4, and Example 1.2, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Szymik and Vik show in Theorems 3.1 and 3.2 that finite groups with isomorphic underlying power quandles have isomorphic central quotients and isomorphic centers. Their Example 3.3 exhibits infinite groups with isomorphic power quandles.",
+    "revision": "1542ba909cbb3d7e88510f901fb2da3f06521464",
+    "sha256": "c4e1bf11c3662548f702c342dc37ad8aca3dfac47f89d7cf0720a80b3a184a5d"
+  },
+  "source_digest": "c4e1bf11c3662548f702c342dc37ad8aca3dfac47f89d7cf0720a80b3a184a5d",
+  "sources": {
+    "README.md": {
+      "sha256": "c4e1bf11c3662548f702c342dc37ad8aca3dfac47f89d7cf0720a80b3a184a5d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Szymik–Vik Question 3.4, using the operations of the underlying power quandle. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (G H : Type) (_ : Group G) (_ : Group H) (_ : Finite G) (_ : Finite H),\n    ¬ Nonempty (G ≃* H) ∧\n      ∃ f : G ≃ H, f 1 = 1 ∧\n        (∀ x y : G, f (x * y * x⁻¹) = f x * f y * (f x)⁻¹) ∧\n        (∀ (x : G) (n : ℤ), f (x ^ n) = f x ^ n)\n",
+    "state": "preparing",
+    "target_digest": "ec787dffe0efc05a512e1a0a1cfa9ce1ff942fd79fd0c3854fbbc73e411eb7fa"
+  },
+  "target_id": "proposition"
+}

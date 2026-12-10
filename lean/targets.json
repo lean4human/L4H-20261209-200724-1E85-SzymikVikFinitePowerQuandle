@@ -24,6 +24,30 @@
           "value": "这个问题考察单位元、共轭与整数次幂能否把有限群确定到群同构。"
         }
       },
+      "review": {
+        "boundary_cases": "Both carriers contain their group identities. Exponent zero recovers the unit law, exponent one gives the identity operation, and negative exponents include inversion at minus one. Conjugation includes both orders of a pair and substitutions by an identity.",
+        "correspondence": {
+          "conclusion": "There exists one underlying bijection between the two groups preserving their units, left conjugation on every ordered pair, and each integer power on every element.",
+          "correspondence": "The group and finiteness witnesses, the exclusion of a multiplicative equivalence, and the three laws for one Equiv are explicit in the frozen proposition. A bijection preserving the operations has an inverse preserving them by pulling back the arguments through the bijection.",
+          "definitions": "Definition 1.1 and Example 1.2 equip the underlying set of a group with its unit, the left conjugation operation, and the power operations indexed by every integer.",
+          "hypotheses": "The two objects are groups with finite carriers. Their group structures admit no multiplicative equivalence, expressed by the negation of Nonempty (G ≃* H).",
+          "reviewer": "site-review-4gp77suua1PCOQRpqqur740RKdrO6TfNjjoWrgv39xQ",
+          "scope": "The target registers the existential direction asked in Question 3.4 of the cited preprint. Theorems 3.1 and 3.2 and Example 3.3 give context. Question 5.6 concerns pq-generation and has its own statement on page 13.",
+          "source_statement": "Question 3.4 on printed and PDF page 8 of arXiv:2111.08998v2 asks whether there exist two non-isomorphic finite groups with isomorphic underlying power quandles."
+        },
+        "dependencies": "The source correspondence uses Definition 1.1 and Example 1.2 on pages 3–4 and Question 3.4 on page 8. The frozen Target imports Mathlib. The proposed proof imports the pinned TrureTuring declaration separately.",
+        "domains": "Lean uses arbitrary finite group carriers in Type, which suffices for the finite existence question since finite groups can be transported to small carriers. The map goes from G to H and the exponent type is ℤ.",
+        "evidence": {
+          "audit_sha256": "ff6edaa3a0c4202706a664a84eb188b26e5c0fb6ec4cfb74cd3188e8cc905b9f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cec8f0179e2393f483d61a5dca29716d8628744cbd0b87fd6a2a44e74d179a4b"
+        },
+        "nonvacuity": "The target asks for actual finite group witnesses and a single bijection. The pinned TrureTuring declaration supplies both group witnesses and every required law, with both carrier orders equal to 6561.",
+        "preparer": "site-publication-1542ba909cbb3d7e88510f901fb2da3f06521464",
+        "reviewer": "site-review-4gp77suua1PCOQRpqqur740RKdrO6TfNjjoWrgv39xQ",
+        "source_sha256": "c4e1bf11c3662548f702c342dc37ad8aca3dfac47f89d7cf0720a80b3a184a5d",
+        "target_digest": "ec787dffe0efc05a512e1a0a1cfa9ce1ff942fd79fd0c3854fbbc73e411eb7fa"
+      },
       "source": {
         "authors": [
           "Markus Szymik",
@@ -35,7 +59,7 @@
         "revision": "1542ba909cbb3d7e88510f901fb2da3f06521464",
         "sha256": "c4e1bf11c3662548f702c342dc37ad8aca3dfac47f89d7cf0720a80b3a184a5d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec787dffe0efc05a512e1a0a1cfa9ce1ff942fd79fd0c3854fbbc73e411eb7fa"
     }
   }

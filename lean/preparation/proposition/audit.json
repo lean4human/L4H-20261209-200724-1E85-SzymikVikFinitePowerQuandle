@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A group carrier contains its unit and hence is inhabited. The quantifier permits every finite order, including order one.",
+      "clause": "finite-groups",
+      "conclusion": "The chosen group structures are the structures used in the group-isomorphism exclusion and all three preservation laws.",
+      "definitions": "Group supplies the operations of each group and Finite expresses finiteness of its underlying carrier.",
+      "dependencies": "The finite-carrier requirement is part of Question 3.4. The preceding Example 3.3 treats infinite groups as context.",
+      "hypotheses": "The original question specifies two finite groups, which requires finiteness for G and H independently.",
+      "nonvacuity": "The pinned declaration supplies two finite group carriers of order 6561 together with their group structures and finiteness witnesses.",
+      "quantifiers": "Both carrier types, both group structures, and both finiteness instances are existential witnesses in the same statement.",
+      "scope_and_credit": "The existential finite-group setup comes from Szymik and Vik on page 8. The specific order comes from the later TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isomorphism in the reverse direction would give one in the displayed direction by inversion. A group paired with itself fails this requirement.",
+      "clause": "group-nonisomorphism",
+      "conclusion": "The conjunction rules out every group isomorphism while the following conjunct asserts a bijection preserving the power-quandle operations.",
+      "definitions": "For group structures a multiplicative equivalence G ≃* H is a group isomorphism, with an inverse equivalence.",
+      "dependencies": "Question 3.4 supplies the non-isomorphism requirement and Mathlib expresses it with Nonempty and multiplicative equivalence.",
+      "hypotheses": "The two finite group structures supply the multiplication on each side of the forbidden equivalence.",
+      "nonvacuity": "This requirement is a separate conjunct on the witnesses and remains substantive even when the carriers have equal finite cardinality.",
+      "quantifiers": "The negation applies to the existence of any multiplicative equivalence between the same existentially chosen groups.",
+      "scope_and_credit": "Szymik and Vik ask for two non-isomorphic finite groups. The pinned TrureTuring declaration includes the same exclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse sends the unit back to the unit and preserves each operation by evaluating the forward law on inverse images.",
+      "clause": "common-bijection",
+      "conclusion": "The bijection simultaneously preserves the unit, left conjugation, and every integer power. Its inverse preserves these operations by bijectivity.",
+      "definitions": "Mathlib Equiv packages a map from G to H and an inverse, giving the underlying bijection required for a power-quandle isomorphism.",
+      "dependencies": "Question 3.4 uses isomorphic underlying power quandles and Section 1 specifies their operations and their structure-preserving morphisms.",
+      "hypotheses": "The bijection uses exactly the underlying carriers of the two finite group structures that occur in the non-isomorphism conjunct.",
+      "nonvacuity": "A bijection forces the carrier cardinalities to agree. The pinned witness supplies one bijection with the full bundle of laws.",
+      "quantifiers": "One bijection is existentially quantified after the groups, with all preservation laws under the scope of that same witness.",
+      "scope_and_credit": "Example 1.2 supplies the group-induced structures for the isomorphism asked for by Szymik and Vik in Question 3.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent zero every input maps to its group unit under the power operation, in agreement with the displayed unit law.",
+      "clause": "unit",
+      "conclusion": "The image under the common bijection of the identity element of G equals the identity element of H.",
+      "definitions": "The unit e of Example 1.2 is written 1_G on the domain side and 1_H on the codomain side. Lean infers these types.",
+      "dependencies": "Definition 1.1, equation (1.7), and Example 1.2 justify the choice of unit and its compatibility with the zero power.",
+      "hypotheses": "Each of the chosen groups has a distinguished identity element, and Definition 1.1 includes that element in the power-quandle structure.",
+      "nonvacuity": "The two identity elements exist for every pair of group carriers and the pinned witness satisfies the unit equality.",
+      "quantifiers": "The unit equality holds for the chosen bijection and involves the two specified unit elements, so it needs no element variable.",
+      "scope_and_credit": "The authors include the distinguished unit in the original structure. The Lean target states its preservation explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The law covers x or y equal to the unit and x equal to y. These evaluations agree with the fixing, fixed, and idempotence laws.",
+      "clause": "left-conjugation",
+      "conclusion": "Applying f after conjugating y by x in G agrees with conjugating f(y) by f(x) in H.",
+      "definitions": "Example 1.2 uses x ▷ y = xyx⁻¹. The inverse is that of the first argument, and on the right it is taken in H after applying f.",
+      "dependencies": "Example 1.2 specifies the left convention and the frozen assumptions repeat it. The Lean expression has the same product and inverse order.",
+      "hypotheses": "The group structures provide products and inverses on their own carriers, and the chosen bijection transports the binary quandle operation.",
+      "nonvacuity": "Conjugation can be evaluated for every ordered pair. The pinned witness proves the law for the full pair domain.",
+      "quantifiers": "The two element variables are universally quantified over G after the bijection has been chosen, so the law covers every ordered pair.",
+      "scope_and_credit": "The left conjugation operation is from Szymik and Vik, Section 1. Its preservation is one of the conditions in the later pinned witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full integer domain includes zero, one, minus one, and all other negative exponents. Minus one gives preservation of inversion.",
+      "clause": "integer-powers",
+      "conclusion": "Taking the n-th power in G and then applying f agrees with first applying f and then taking the same n-th power in H.",
+      "definitions": "The operation πⁿ of Example 1.2 evaluates the group power with integer exponent n, written x ^ n with n : ℤ in Lean.",
+      "dependencies": "Definition 1.1 takes an action of the multiplicative monoid of the integers, and Example 1.2 gives the group interpretation of that action.",
+      "hypotheses": "The chosen groups supply integer powers on both the domain and codomain, and the bijection is shared with the other two laws.",
+      "nonvacuity": "Integer powering is defined for every group element, including the identity, and the pinned declaration gives the law for all integers.",
+      "quantifiers": "The single chosen bijection must satisfy the equality for every element of G and every integer exponent n.",
+      "scope_and_credit": "The integer domain comes from the authors’ full power-quandle structure and is preserved in the TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cec8f0179e2393f483d61a5dca29716d8628744cbd0b87fd6a2a44e74d179a4b",
+  "repository": "lean4human/L4H-20261209-200724-1E85-SzymikVikFinitePowerQuandle",
+  "reviewer_operation": "site-review-4gp77suua1PCOQRpqqur740RKdrO6TfNjjoWrgv39xQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 3.4 on page 8 of arXiv:2111.08998v2 specifies existence of two finite groups, their group non-isomorphism, and their underlying power-quandle isomorphism. Definition 1.1 and Example 1.2 on pages 3–4 give precisely the unit, left conjugation and every integer power. The six anchored clauses cover both groups, the non-isomorphism, the single bijection and its three laws. The README assumptions spell out left conjugation and the zero and negative exponent boundary. The related pq-generation question has a separate statement in Question 5.6 on page 13.",
+  "source_digest": "c4e1bf11c3662548f702c342dc37ad8aca3dfac47f89d7cf0720a80b3a184a5d",
+  "target_id": "proposition"
+}
